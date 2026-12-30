@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+GEMINI.md
+.gemini/
+.cursor/
+.cursorrules
+.windsurfrules
+.aider*
+.github/copilot-instructions.md

@@ -1,0 +1,23 @@
+{
+ "plein": 1,
+ "title": "storm over the moor",
+ "size": [1920, 1080],
+ "mood": "storm",
+ "seed": 9,
+ "layers": [],
+ "ops": [
+  {"op": "gradient", "layer": "sky", "colors": ["sky_top", "sky_top+sky_low:.4", "sky_low+#ffe9b8:.4"], "to": 300},
+  {"op": "mist", "layer": "sky", "at": [660, 270], "size": 110, "flat": 2.4, "color": "#ffeec4", "opacity": 0.7},
+  {"op": "hatch", "layer": "clouds", "note": "Heavy cloud dragged across", "region": [[-40, -20], [1040, -20], [1040, 130], [620, 190], [-40, 150]], "colors": ["sky_top", "sky_top+near:.4", "cloud_shade"], "size": 75, "length": 300, "angle": -8, "cover": 1.6, "opacity": 0.6, "wander": 12},
+  {"op": "clouds", "layer": "clouds", "at": [250, 200], "width": 620, "height": 130, "light": "cloud_shade+cloud:.4", "shade": "sky_top", "sun": 1},
+  {"op": "hatch", "layer": "rain", "note": "Rain falling far away", "region": [[120, 170], [430, 170], [380, 330], [70, 330]], "colors": ["sky_top+cloud_shade:.5"], "brush": "dry", "size": 30, "length": 170, "angle": 104, "cover": 1, "opacity": 0.35, "wander": 2},
+  {"op": "range", "layer": "far", "base": 330, "height": 110},
+  {"op": "hill", "layer": "hill 1", "points": [[0, 318], [260, 290], [560, 325], [800, 296], [1000, 315]], "haze": 0.4, "scale": 0.5},
+  {"op": "hill", "layer": "hill 2", "points": [[0, 360], [350, 372], [680, 330], [1000, 372]], "haze": 0.18, "scale": 0.8},
+  {"op": "hill", "layer": "hill 3", "points": [[0, 410], [240, 392], [620, 430], [1000, 405]], "haze": 0.04, "scale": 1.1},
+  {"op": "tree", "layer": "tree", "at": [690, 352], "height": 88, "kind": "round", "lean": 0.12, "color": "bush", "light": "grass_dark"},
+  {"op": "stream", "layer": "water", "points": [[420, 436], [470, 444], [380, 458], [300, 474], [420, 498], [520, 520], [440, 570]], "width": 40},
+  {"op": "ledge", "layer": "ledge", "top": 505},
+  {"op": "birds", "layer": "life", "at": [620, 200], "count": 8, "color": "near", "size": 7}
+ ]
+}

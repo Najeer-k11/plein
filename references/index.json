@@ -1,0 +1,46 @@
+{
+ "valley-day": {
+  "title": "Green valley, clear day",
+  "about": "A great grassy cliff, a winding river, big clouds. Fresh and open."
+ },
+ "hills-autumn": {
+  "title": "Golden autumn hills",
+  "about": "Rolling hills in low sun, pines, soft mountains behind. Warm and quiet."
+ },
+ "snow-ranges": {
+  "title": "Snow ranges, painterly",
+  "about": "Broad brush marks on great snow mountains, blue shade and cream light."
+ },
+ "snow-sunrise": {
+  "title": "Snow ranges at sunrise",
+  "about": "Pink and gold light, a cabin with its lamp on. Cleaner and more graphic."
+ },
+ "valley-winter": {
+  "title": "Winter valley",
+  "about": "Snowy cliffs and a frozen valley floor. Cool and pale."
+ },
+ "lake-dusk": {
+  "title": "Lake at dusk",
+  "about": "Purple and orange sky over still water. Calm."
+ },
+ "desert-butte": {
+  "title": "Desert butte",
+  "about": "One great rock in the sun. Only 18 operations: a good recipe to learn from."
+ },
+ "twin-suns": {
+  "title": "Desert with twin suns (Star Wars fan art)",
+  "about": "Dusk, dunes, a wreck in the haze, one traveller."
+ },
+ "green-world": {
+  "title": "Unknown green planet (Star Wars fan art)",
+  "about": "Lush world, ringed planet, a broken ship overgrown, cables."
+ },
+ "gorge-dawn": {
+  "title": "Gorge at dawn",
+  "about": "Cliffs on both sides of a river, morning mist. Made with land pieces only."
+ },
+ "storm-moor": {
+  "title": "Storm over the moor",
+  "about": "Dark hills, heavy cloud, a break of light. Moody."
+ }
+}

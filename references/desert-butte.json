@@ -1,0 +1,28 @@
+{
+ "plein": 1,
+ "title": "untitled",
+ "size": [1600, 1000],
+ "mood": "desert",
+ "seed": 4,
+ "layers": [],
+ "ops": [
+  {"op": "gradient", "layer": "sky", "colors": ["sky_top", "sky_top+sky_low:.6", "sky_low"], "to": 380},
+  {"op": "clouds", "layer": "clouds", "at": [300, 250], "width": 420, "height": 120, "sun": 0.6},
+  {"op": "clouds", "layer": "clouds", "at": [820, 130], "width": 220, "height": 60, "amount": 0.5, "sun": 0.6},
+  {"op": "shape", "layer": "far", "points": [[-10, 330], [120, 318], [150, 270], [330, 262], [352, 322], [520, 335], [640, 325], [660, 296], [760, 292], [785, 330], [1010, 322], [1010, 420], [-10, 420]], "color": "far+mist:.35", "rough": 0.3},
+  {"op": "mist", "layer": "farmist", "at": [400, 390], "size": 60, "flat": 9, "color": "mist", "opacity": 0.7},
+  {"op": "shape", "layer": "butte", "points": [[540, 420], [585, 350], [610, 335], [618, 170], [650, 150], [800, 158], [822, 180], [830, 330], [868, 352], [930, 420]], "color": "mid", "rough": 0.4},
+  {"op": "shape", "layer": "butte", "points": [[720, 154], [800, 158], [822, 180], [830, 330], [868, 352], [930, 420], [760, 420], [735, 340], [745, 250]], "color": "far_light+grass:.4", "rough": 0.6, "inside": true},
+  {"op": "hatch", "layer": "butte", "region": [[725, 160], [822, 180], [830, 330], [745, 335]], "colors": ["far_light", "mid_light+far_light:.5", "far_light+grass:.5"], "brush": "flat", "size": 20, "length": 90, "angle": 92, "cover": 1.2, "inside": true},
+  {"op": "hatch", "layer": "butte", "region": [[615, 160], [740, 155], [740, 340], [610, 340]], "colors": ["mid+near:.3", "mid_light", "mid"], "brush": "flat", "size": 20, "length": 100, "angle": 90, "cover": 1, "opacity": 0.6, "inside": true},
+  {"op": "hatch", "layer": "butte", "region": [[590, 350], [868, 352], [930, 420], [545, 420]], "colors": ["mid_light", "grass_dark", "mid"], "brush": "dry", "size": 16, "length": 80, "flow": [[540, 420], [620, 345], [830, 345], [930, 420]], "cover": 0.8, "inside": true},
+  {"op": "shape", "layer": "ground", "points": [[-10, 405], [1010, 405], [1010, 640], [-10, 640]], "color": "grass"},
+  {"op": "hatch", "layer": "ground", "region": [[-40, 405], [1040, 405], [1040, 640], [-40, 640]], "colors": ["grass", "grass+grass_light:.5", "grass+grass_dark:.4"], "size": 60, "length": 560, "cover": 1.6, "perspective": [385, 625], "wander": 2, "bend": 0.02, "inside": true},
+  {"op": "hatch", "layer": "ground", "region": [[-40, 440], [700, 425], [560, 500], [-40, 520]], "colors": ["shade", "shade+mid:.4"], "size": 50, "length": 620, "cover": 0.9, "perspective": [385, 625], "wander": 2, "inside": true, "opacity": 0.85},
+  {"op": "shape", "layer": "front", "points": [[-10, 540], [180, 520], [380, 560], [600, 600], [720, 640], [-10, 640]], "color": "near", "rough": 0.5},
+  {"op": "hatch", "layer": "front", "region": [[-10, 540], [180, 520], [380, 560], [560, 595], [300, 600], [-10, 580]], "colors": ["grass", "mid_light", "grass_light"], "flow": [[-10, 545], [180, 530], [600, 605]], "size": 22, "length": 120, "cover": 1.1, "inside": true},
+  {"op": "bushes", "layer": "front", "points": [[20, 625], [150, 615], [330, 632]], "size": 46, "light": "bush+grass_light:.4"},
+  {"op": "figure", "layer": "life", "at": [215, 530], "height": 52},
+  {"op": "birds", "layer": "life", "at": [500, 200], "count": 9, "color": "near", "spread": 80}
+ ]
+}

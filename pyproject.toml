@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plein"
+version = "0.1.0"
+description = "Landscape painting with real brush strokes, for agents"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pillow"]
+
+[project.scripts]
+plein = "plein.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

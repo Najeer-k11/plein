@@ -1,0 +1,26 @@
+{
+ "plein": 1,
+ "title": "gorge at dawn",
+ "size": [1920, 1080],
+ "mood": "dawn",
+ "seed": 6,
+ "layers": [],
+ "ops": [
+  {"op": "gradient", "layer": "sky", "colors": ["sky_top", "sky_top+sky_low:.6", "sky_low"], "to": 300},
+  {"op": "clouds", "layer": "clouds", "at": [610, 200], "width": 460, "height": 130, "sun": 1},
+  {"op": "clouds", "layer": "clouds", "at": [180, 90], "width": 200, "height": 60, "amount": 0.6, "sun": 1},
+  {"op": "range", "layer": "far", "base": 330, "height": 190, "falls": true},
+  {"op": "mountain", "layer": "peak", "at": [560, 120], "width": 420, "base": 345, "haze": 0.35},
+  {"op": "mist", "layer": "mist 1", "at": [520, 335], "size": 45, "flat": 8, "color": "mist", "opacity": 0.7},
+  {"op": "slope", "layer": "left far", "at": [250, 190], "width": 420, "base": 350, "haze": 0.2},
+  {"op": "slope", "layer": "right far", "at": [800, 170], "width": 420, "base": 350, "sun": -1, "haze": 0.12},
+  {"op": "mist", "layer": "mist 2", "at": [500, 350], "size": 26, "flat": 12, "color": "mist", "opacity": 0.7},
+  {"op": "ground", "layer": "ground", "horizon": 350},
+  {"op": "stream", "layer": "river", "points": [[520, 354], [545, 358], [500, 366], [470, 374], [530, 388], [610, 402], [560, 424], [430, 450], [380, 480], [470, 530], [520, 580]], "width": 46},
+  {"op": "cliff", "layer": "near right", "side": "right", "top": 90, "base": 385, "reach": 270},
+  {"op": "cliff", "layer": "near left", "side": "left", "top": 200, "base": 400, "reach": 190},
+  {"op": "ledge", "layer": "ledge", "top": 495},
+  {"op": "figure", "layer": "life", "at": [800, 492], "height": 36},
+  {"op": "birds", "layer": "life", "at": [430, 230], "count": 10}
+ ]
+}
