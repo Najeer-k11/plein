@@ -102,6 +102,7 @@ No MCP? The same things work as commands: `bin/plein guide` (table in 5).
 | export | `render p.json out.png --width 3840`, `timelapse p.json film.mp4` |
 
 ## 6. Keep it growing
+- `skills/plein/SKILL.md` is the short version of this file, as an installable skill. Keep the two in step.
 - A painting the user loves can become a reference, if they agree: put `NAME.json` and `NAME.jpg` (1920 wide) in
   `references/` and add a line to `references/index.json`.
 - Code: `src/plein/`. ops.py operations, scenes.py land pieces and scenes, brushes.py, engine.py, study.py,

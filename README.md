@@ -47,6 +47,16 @@ Then ask: *"Paint me a misty valley at dawn with plein."* Not sure what you want
 | `list_operations`, `remove` | for changing it |
 | `export` | PNG, JPG or WebP up to 8000 pixels, or an MP4 of it being painted |
 
+### The skill
+
+`skills/plein` teaches an agent when to use plein and how to work with it. For Claude Code, link it:
+
+    mkdir -p ~/.claude/skills
+    ln -s /path/to/plein/skills/plein ~/.claude/skills/plein
+
+Then restart, and ask for a painting or type `/plein`. Other agents that read `SKILL.md` files can use the
+same folder. To teach it your own taste, copy the folder instead of linking it, and edit the copy.
+
 ## By hand
 
     bin/plein references page.png
