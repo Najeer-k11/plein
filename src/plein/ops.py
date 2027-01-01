@@ -104,7 +104,7 @@ def check(doc):
         for k in ("at",):
             if k in o and not (isinstance(o[k], list) and len(o[k]) == 2 and all(isinstance(n, (int, float)) for n in o[k])):
                 bad.append(f"{at}: '{k}' must be [x, y]")
-        for k in ("width", "base", "height", "horizon", "top", "bottom", "reach", "haze", "scale", "size", "length", "drop"):
+        for k in ("width", "base", "height", "horizon", "top", "bottom", "reach", "haze", "scale", "size", "length", "drop", "jag", "glow"):
             if k in o and (isinstance(o[k], bool) or not isinstance(o[k], (int, float))):
                 bad.append(f"{at}: '{k}' must be a number")
         for k in ("turn", "tilt", "nod", "smile", "age", "face", "beard", "light", "gaze", "detail", "loose"):
@@ -398,6 +398,39 @@ def stream(p, o, rng, layer, inside):
         i = int(rng.integers(max(1, n - 8))); j = min(n - 1, i + int(rng.integers(4, 14)))
         c.stroke(layer, q[[i, (i + j) // 2, j], :2].tolist(), "dry", max(1.2, half[i] * 1.1),
                  p.color(o.get("glint", "cloud")), rng, .8, (.3, .5), .5, inside)
+
+
+@op("lightning", "points", "width color core glow forks jag",
+    "A bolt along the points: a wide glow, a coloured edge and a white-hot core. `width` of the core at its start (5), it thins to the end. "
+    "`forks`: how many side branches (3). `jag` 0-1 how crooked (0.5). `glow` 0-1 (0.5). For electric arcs use small widths. Paint it on a layer above what it lights.")
+def lightning(p, o, rng, layer, inside):
+    c = p.c; w = o.get("width", 5); jag = o.get("jag", .5); glow = o.get("glow", .5)
+    col, core = p.color(o.get("color", "#ffc14d")), p.color(o.get("core", "#fffbe8"))
+    main = np.array(roughen(o["points"], 1.5 * jag, rng, detail=max(5, w * 1.6), closed=False))
+    bolts = [(main, w)]
+    for _ in range(o.get("forks", 3)):
+        i = int(rng.integers(len(main) // 8, max(len(main) // 8 + 1, len(main) * 3 // 4)))
+        d = main[min(len(main) - 1, i + 4)] - main[max(0, i - 4)]
+        a = np.arctan2(d[1], d[0]) + rng.choice([-1, 1]) * rng.uniform(.4, .9)
+        L = np.hypot(*np.ptp(main, axis=0)) * rng.uniform(.10, .28)
+        e = main[i] + np.array([np.cos(a), np.sin(a)]) * L
+        bolts.append((np.array(roughen([main[i], e], 2.2 * jag, rng, detail=max(4, w), closed=False)), w * .42))
+
+    def line(q, size, color, op_, brush):
+        n = len(q)                            # straight pieces, so that the corners stay sharp
+        for i in range(n - 1):
+            k = 1 - .65 * i / max(1, n - 1)
+            c.stroke(layer, [q[i], q[i + 1]], brush, max(.8, size * k), color, rng, op_, (0, 0), 0, inside)
+
+    if glow:
+        for q, z in bolts:
+            t = q[::max(1, len(q) // 14)]
+            c.stroke(layer, [*t, q[-1]], "soft", z * 11, col, rng, .42 * glow, (0, .2), 0, inside)
+            c.stroke(layer, [*t, q[-1]], "soft", z * 4.5, col, rng, .75 * glow, (0, .2), 0, inside)
+    for q, z in bolts:
+        line(q, z * 1.9, col, .9, "round")
+    for q, z in bolts:
+        line(q, z, core, 1, "round")
 
 
 @op("birds", "at", "spread count size color",

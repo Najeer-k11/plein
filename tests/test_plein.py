@@ -24,6 +24,7 @@ SAMPLE = {
     "mountain": {"at": [500, 200], "width": 700, "base": 800}, "range": {"base": 700, "height": 400}, "slope": {"at": [400, 300], "width": 800, "base": 800},
     "cliff": {"side": "left", "top": 200, "base": 700}, "ground": {"horizon": 600}, "hill": {"points": [[0, 600], [300, 500], [700, 620], [1000, 560]], "surface": "snow"}, "ledge": {"top": 750},
     "portrait": {"at": [500, 100], "height": 400, "detail": 0}, "study": {"image": os.path.join(ROOT, "references", "lake-dusk.jpg"), "detail": 0},
+    "lightning": {"points": [[500, 0], [450, 400], [520, 900]]},
     "birds": {"at": [500, 300]}, "figure": {"at": [500, 800], "height": 200},
 }
 
